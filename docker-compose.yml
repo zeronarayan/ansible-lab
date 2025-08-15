@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  control:
+    build:
+      context: ./control
+    container_name: ansible-control
+    volumes:
+      - ./ansible:/ansible
+    networks:
+      - ansible-net
+    stdin_open: true
+    tty: true
+
+  node1:
+    build:
+      context: ./node
+    container_name: ansible-node1
+    networks:
+      - ansible-net
+
+  node2:
+    build:
+      context: ./node
+    container_name: ansible-node2
+    networks:
+      - ansible-net
+
+networks:
+  ansible-net:
+    driver: bridge
